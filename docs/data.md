@@ -2,7 +2,7 @@
 
 Everything we know a mod can read or do, on the O4 and on the goggles, so that nobody has to find it again. How to exchange messages: [au-communication.md](au-communication.md). Ideas and their chances: [possibilities.md](possibilities.md).
 
-**Keep this up to date**: whoever finds, offers or disproves something changes its line here in the same commit. State of 30 December 2026.
+**Keep this up to date**: whoever finds, offers or disproves something changes its line here in the same commit. State of 31 December 2026.
 
 | Mark | Meaning |
 | --- | --- |
@@ -25,16 +25,16 @@ Not TinkerGlass's own `stats` mod, which measures the goggles. Send to `au_stats
 | `data`, `f4data` | free/total MB of the app storage; KB used by free04 |
 | `rec` | free/total MB of the recording storage |
 | `reclast`, `recage` | the last known value and its age in seconds, while USB has the storage |
-| `chip`, `radio`, `amp`, `flash`, `board` | temperatures in °C from DJI's log, new about every 6 s (Pro) |
+| `chip`, `radio`, `amp`, `flash`, `board` | temperatures in °C from DJI's log, new about every 6 s |
 | `motor` | DJI's motor state. 0 on the bench with the motors off; its value when armed has not been seen yet |
-| `lowpower` | 1 = low power mode, 0 = full power, with or without recording: the power level DJI's radio manager has set, from its log, at most about 3 s late. Left out while the radio is off (USB power). Since AU Stats 0.4.0 |
+| `lowpower` | 1 = low power mode, 0 = full power, with or without recording: the power level DJI's radio manager has set, from its log, at most about 3 s late. Left out while the radio is off (USB power). Seen on both models. Since AU Stats 0.4.0 |
 | `gyro` | DJI's number for the kind of gyro chip, from the camera's log. 2 on one Pro .0800, 1 on another, 0 on a standard O4 .0500 |
 | `gyro_chip` | the part's name: `ICM-40609-D` for 2, `MPU-6600` for 1, both confirmed on an O4 Air Unit Pro. On the standard O4, 0 is also the `ICM-40609-D` (from the owner; since AU Stats 0.3.1). Left out for any other number. Since AU Stats 0.3.0 |
 | `model` | the unit: 5305 = O4 Air Unit Pro, 530 = O4 Air Unit. Since AU Stats 0.3.0, seen on both |
 
 ### `au_gyro` (Camera gyro): the camera's orientation, live
 
-On the goggles only listen to `au_gyro` and read with [`au_gyro.h`](../device/sdk/au_gyro.h): 1000 orientations a second in 200 messages, each with its time on the goggles' clock, the delay, the video frame, and how many readings are missing before it. `au_gyro_at()` gives the orientation at one fixed delay, 7 ms. About 14 KB/s, less when there is less room. It runs while a mod listens and the user has **Expose Camera Gyro** on. How: [au-communication.md](au-communication.md#the-cameras-gyro). On a Pro .0800 the data was 4 to 5.5 ms old in a goggles mod in full power mode, about 8 ms in low power mode ([measured](au-communication.md#measured)).
+On the goggles only listen to `au_gyro` and read with [`au_gyro.h`](../device/sdk/au_gyro.h): 1000 orientations a second in 200 messages, each with its time on the goggles' clock, the delay, the video frame, and how many readings are missing before it. `au_gyro_at()` gives the orientation at one fixed delay, 7 ms. About 14 KB/s, less when there is less room. It runs while a mod listens and the user has **Expose Camera Gyro** on. How: [au-communication.md](au-communication.md#the-cameras-gyro). It runs on both models. On a Pro .0800 the data was 4 to 5.5 ms old in a goggles mod in full power mode, about 8 ms in low power mode ([measured](au-communication.md#measured)).
 
 It is the same data DJI stores in the video: 14,389 of 14,389 messages of a 73 s recording were found there bit for bit, with the same frame numbers and times ([check](hardware-log.md)). So what you do live can be repeated later with the file.
 
@@ -67,7 +67,7 @@ Whatever you send to `echo` comes back. Good for measuring your delay.
 | small picture for detection, 640x360, 30 per second | inside the camera program | found |
 | **gyro: orientation of the camera**, 200 to 500 per second, each with its video frame | the motion chip's log, see [below](#gyro-and-acceleration) | seen |
 | **acceleration**, about 40 per second | same log | seen |
-| **gyro without the log's delay**, a message every 5 ms with 1 ms steps | the memory the motion chip shares with Linux, see [below](#gyro-and-acceleration); offered as `au_gyro` | seen |
+| **gyro without the log's delay**, a message every 5 ms with 1 ms steps | the memory the motion chip shares with Linux, see [below](#gyro-and-acceleration); | **ready**: `au_gyro` |
 | gyro samples sent to a program of our own | DJI's bus | **no**, only the camera gets them |
 | `/dev/dji_imu_data`, which the camera's plug-in names | does not exist on a Pro .0800 | **no** |
 | motion sensor as a normal Linux device | no `iio` and no accelerometer class on a Pro .0800 | **no** |
@@ -77,7 +77,7 @@ Reading files and logs is free. A new command on DJI's bus is not: try it on the
 
 ### Gyro and acceleration
 
-The motion sensor hangs on a helper chip, not on Linux. That chip sends its samples to the camera program over DJI's bus (`imu_data_mode=duss`), and writes a log that a mod can read while it grows: `/blackbox/flight<newest>/flyctrl/FLY-<flight>-<part>.DAT`. Read on a Pro .0800 on 30 December 2026; the standard O4 has not been checked.
+The motion sensor hangs on a helper chip, not on Linux. That chip sends its samples to the camera program over DJI's bus (`imu_data_mode=duss`), and writes a log that a mod can read while it grows: `/blackbox/flight<newest>/flyctrl/FLY-<flight>-<part>.DAT`. Read on a Pro .0800 on 30 December 2026; this log has not been read on the standard O4. The shared memory below was read on both.
 
 | Record | Name | Content |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ The motion sensor hangs on a helper chip, not on Linux. That chip sends its samp
 | --- | --- | --- |
 | the O4's chip clock, beside the goggles' own | `/proc/driver/timesync`: once a second a row with source (the O4), local (the goggles) and their difference, in µs. It jitters by about 0.035 ms and stops without a connection | used for `t_us` |
 | is an air unit connected | `/dev/wlm_shm_XXXXXXXXX`: byte 200. The same layout as `/tmp/wlm_shm_*` on the O4, but the field for the mode (byte 482) stays 0 here | seen, used for `why` |
-| is Race Mode on | function `eventTrackGetRacingMode()` in `libapp_util.so`, only inside DJI's program `dji_glasses`: what the Transmission menu shows. DJI asks for it anew at each connection. For a program of your own: `why` | found, used for `why`; not run yet |
+| is Race Mode on | function `eventTrackGetRacingMode()` in `libapp_util.so`, only inside DJI's program `dji_glasses`: what the Transmission menu shows. DJI asks for it anew at each connection. For a program of your own: `why` | used for `why`, seen |
 
 ## On the goggles: TinkerGlass's own
 

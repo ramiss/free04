@@ -20,13 +20,13 @@ node tools/serve.js     # http://localhost:8004
 3. starts the mods and watches them for 10 seconds. A single crash stops the setup. In all recorded starts a mod was up within 0.4 s, and one that failed did so at once: its third crash came after 3.5 s. Later faults are the launcher's business: it clears its failure count after 35 s, and a new release that fails twice is replaced by the one before;
 4. only then turns boot start on. On firmware where a single start was tested it queues the next power-on only.
 
-If an install fails, boot start stays off. With USB power only (no battery) step 3 is left out, because DJI's camera and radio are off then: the mods first run at the next start from the battery, after root ADB, and the launcher watches them. DJI's start scripts run everything the setup needs in that mode on both models. Tried on an O4 Pro with 01.00.0800, from the first click to boot start on in 25 s. **Not tried yet on USB power only:** the standard O4.
+If an install fails, boot start stays off. With USB power only (no battery) step 3 is left out, because DJI's camera and radio are off then: the mods first run at the next start from the battery, after root ADB, and the launcher watches them. From the click to boot start on it took 25 s on an O4 Pro (01.00.0800) and 16 s on a standard O4 (01.00.0500).
 
 `npm run test:page` clicks through all this in a real browser with the simulated unit.
 
 ## Mods
 
-Core parts (Goggles link, Recording name, AU Stats) come with every install and have no buttons: other mods build on them. The unit refuses to switch them off, too. Other mods, now Camera gyro, have **Install** or **Uninstall**. These only mark a change; **Update mods** carries out all of them in one verified install, watches the mods for 10 seconds, and leaves boot start as it was. A mod you uninstalled does not come back with an update.
+Core parts (Goggles link, Recording name, AU Stats) come with every install and have no buttons: other mods build on them. The unit refuses to switch them off, too. Other mods, now Camera gyro, have **Install** or **Uninstall**. These only mark a change; **Update mods** carries out all of them in one verified install, watches the mods for 10 seconds, and leaves boot start as it was. A mod you uninstalled does not come back with an update. An optional mod that is not on the unit is treated the same: a standard O4 set up before Core Mod 0.2.6 has no Camera gyro, and gets it with **Install**.
 
 This is the same on both models. A mod that was tested on one model only is left out on the other, and can be added there with **Install**.
 
@@ -43,6 +43,10 @@ On unsupported firmware the page never offers to turn root on.
 ## Firmware check
 
 After connecting, the page compares the firmware with `recommended` in `contract/devices.json`: the newest one tested on that model (Pro 01.00.0800, standard O4 01.00.0500). Older units see a recommendation to update first and the steps, on Windows with the way back to DJI's USB driver. Firmware newer than that is refused, and the page says so.
+
+## State of the unit
+
+Beside the steps the page shows model, firmware, root, release, boot start, mods, failed starts, power, and the type of the gyro chip. The gyro type and the live usage come from AU Stats, so they need free04 and battery power.
 
 ## Diagnostics
 

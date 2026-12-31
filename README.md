@@ -8,8 +8,7 @@ Root access and mods for your own O4 Air Unit (Pro and Standard / lite), over US
 > stock, but nobody can promise that for your unit. Your warranty is gone. Only use hardware you own and can  
 > afford to lose.
 
-Status: early. free04 itself has run on **two O4 Pros with 01.00.0800** and is installed on a standard O4 with 01.00.0500; the other results come from its  
-predecessor `o4mod`, which starts the same way. See the [hardware log](docs/hardware-log.md).
+Status: early. Tested on the bench on both models, not in flight. See the [hardware log](docs/hardware-log.md).
 
 ## The two halves
 
@@ -18,41 +17,55 @@ predecessor `o4mod`, which starts the same way. See the [hardware log](docs/hard
 | **free04 Core Mod** | the air unit | root at power-on, the mod launcher, and four parts: Goggles link, Camera gyro, AU Stats, Recording name |
 | **AU Comms (Tinkerglass mod)** | DJI Goggles 3 | the other end of the messages, with the live card |
 
-Goggles link, Recording name and AU Stats are core parts: every install brings them, on both models. All three have run on both. Camera gyro is optional, and has run on both, too.
+Goggles link, Recording name and AU Stats are core parts: every install brings them. Camera gyro is optional and can be uninstalled. All four run on both models.
 
 ## Compatible devices
 
 | Device | Firmware | Root until power-off | Root at every start |
 | --- | --- | --- | --- |
-| O4 Air Unit (`za530`) | 01.00.0300 | ✅ | ✅ |
-|   | 01.00.0400 | ✅ | ✅ |
-|   | 01.00.0500 | ✅ | ✅ |
-| O4 Air Unit Pro (`za5305`) | 01.00.0400 | ✅ | 🟡 one start tested |
-|   | 01.00.0700 | ✅ | 🟡 one start tested |
-|   | 01.00.0800 | ✅ | ✅ |
-| any other firmware |   | ❌ refused | ❌ refused |
+| O4 Air Unit (`za530`) | 01.00.0500 | ✅ | ✅ |
+|   | 01.00.0400 | ✅ | ✅ |
+|   | 01.00.0300 | ✅ | ✅ |
+| O4 Air Unit Pro (`za5305`) | 01.00.0800 | ✅ | ✅ |
+|   | 01.00.0700 | ✅ | 🟡 one start tested |
+|   | 01.00.0400 | ✅ | 🟡 one start tested |
+| any other firmware |   | ❌ refused | ❌ refused |
 
-Real units, mostly with `o4mod`. The list free04 enforces is [contract/devices.json](contract/devices.json).
+The newest firmware in the list is the recommended one: the mods were tested there. On the older ones, root and boot start were tested with `o4mod`, the predecessor of free04. The list free04 enforces is [contract/devices.json](contract/devices.json).
 
 ## What it can do
 
-|   | State |
-| --- | --- |
-| Read model and firmware, without changing anything | ✅ |
-| Root ADB shell until power-off | ✅ |
-| Root ADB at every start, or for one start | ✅ |
-| Keep root across a DJI firmware update | 🧪 |
-| **One click**: root, **free04 Core Mod**, start at every power-on; later the same button updates it | 🧪 |
-| Install and run mods | ✅ |
-| Go back one release | 🧪 |
-| Complete uninstall | 🧪 |
-| Everything above from a browser ([web/](docs/web.md)) | 🧪 |
-| **Goggles link**: messages between air unit and Goggles 3 mods | ✅ on the bench, not in flight |
-| **Recording name** and **live readings** (CPU, memory, storage, delay, radio) on the goggles | ✅ on the bench, not in flight |
-| **Camera gyro** for goggles mods: 1000 orientations a second, about 5 ms from the camera's motion chip to the mod in full power mode. **Not low latency in low power mode** ([measured](docs/au-communication.md#measured)) | ✅ on the bench, not in flight |
-| **Allowable bandwidth**: you decide how much of the video's bandwidth mods may use | 🧪 |
+![AU Comms on the goggles: the live card and the list of mods in order of priority, drawn with made-up values](docs/images/au-comms.png)
 
-✅ proven on hardware (Pro, 01.00.0800) · 🧪 passes tests, not run on hardware as free04 yet · 🚧 in progress
+**Root and setup**
+
+|   | State |
+| --- | --- |
+| Everything from a browser: [tinkairunit.org](https://www.tinkairunit.org/) ([how it works](docs/web.md)), or from the [command line](#quick-start) | ✅ |
+| Read model and firmware without changing anything, and recommend a firmware | ✅ |
+| **One click**: root, **free04 Core Mod**, start at every power-on; later the same button updates it | ✅ |
+| Root ADB shell until power-off, at every start, or for one start | ✅ |
+| Install, update and uninstall mods | ✅ |
+| Uninstall free04 completely | ✅ |
+| Diagnostics: one ZIP with state and logs, serial numbers removed | ✅ |
+| Keep root across a DJI firmware update | ✅ with `o4mod`, the same method |
+| Go back one release | 🧪 |
+
+**On the goggles, with AU Comms**
+
+|   | State |
+| --- | --- |
+| **Goggles link**: messages both ways between mods on the air unit and on the Goggles 3 | ✅ |
+| **AU Stats**: CPU, memory, storage, temperatures, delay and radio, live on a card and for other mods | ✅ |
+| **Which air unit it is**: the model and the type of its gyro chip (ICM-40609-D or MPU-6600) | ✅ |
+| **Low power mode**: whether the air unit is in it, as DJI's firmware says | ✅ |
+| **Recording name**: the file being recorded | ✅ |
+| **Camera gyro**: 1000 orientations a second, about 5 ms from the camera's motion chip to the mod in full power mode, with the delay and missing readings told live. **Not low latency in low power mode** ([measured](docs/au-communication.md#measured)) | ✅ |
+| **Allowable bandwidth** and **Mod Priority**: you decide how much of the video's bandwidth mods may use, and which goes first | ✅ |
+| **Race Mode**: silence unless you allow messages | ✅ |
+| **And much more to come!** |   |
+
+✅ has run on real hardware, on the bench · 🧪 passes the automated tests, with a simulated unit only
 
 free04 does not touch radio power, channels, region or activation.
 
@@ -70,6 +83,13 @@ Details, and what this can't protect against: [docs/safety.md](docs/safety.md).
 ## Two-Way Messaging Built in and Supported By the AU Comms (Tinkerglass mod).
 
 Mods on the Goggles tie in to the AU Comms exposed messages, which also provides stats and fast raw camera gyro data ([guide for mod authors](docs/au-communication.md), [all data on offer](docs/data.md)).
+
+| Ask | You get |
+| --- | --- |
+| `au_stats` | model, gyro chip type, low power mode, CPU, memory, storage, temperatures, motor state |
+| `au_gyro` | the camera's orientation, live, with time, delay and video frame |
+| `recname` | recording started, running or ended, and the file name |
+| `link` | what you may send now, and why if nothing |
 
 ### The video comes first
 

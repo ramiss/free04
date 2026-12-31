@@ -18,7 +18,7 @@ mods/<id>/src/*.c
 
 `"core": true` marks a part that other mods build on (link, recname, au_stats): every install brings it, the page has no button to remove it, and the unit refuses `mod-off`. The launcher still stops one that keeps crashing. Leave it out for your own mods.
 
-`"models": ["za5305"]` lists the models a mod was tested on; without it, all. On other models the setup leaves the mod out unless the user picks it.
+`"models": ["za5305"]` lists the models a mod was tested on; without it, all. `"default": true` puts an optional mod into every new setup. On other models the setup leaves the mod out unless the user picks it.
 
 `src` entries starting with `sdk/` come from `device/sdk/`. `node tools/build.js` builds every mod for the O4 (arm64, Android 9) and adds it to the bundle.
 

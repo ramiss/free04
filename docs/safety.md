@@ -33,7 +33,7 @@ With USB power only, the unit starts in charger mode: DJI's camera and radio sta
 
 ## Mods
 
-`f4d` runs each mod as a process with nice 10, a memory limit, at most 4 MB per file and no core dumps; it is the first to go when memory runs out. A mod still runs as root: the limits stop accidents, not malice.
+`f4d` runs each mod as a process with nice 10, a memory limit, at most 4 MB per file and no core dumps; when memory runs out it goes before anything of DJI's. The standard O4 has little to spare: 45 MB free was the lowest while recording with all four parts running, and below 40 MB the launcher stops all mods. A mod still runs as root: the limits stop accidents, not malice.
 
 | Event | Result |
 | --- | --- |

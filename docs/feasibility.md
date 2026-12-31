@@ -1,10 +1,10 @@
 # Ideas: what looks possible
 
-Desk study, 30 Dec 2026, from the saved firmware (Pro 01.00.0800, standard 01.00.0500), logs of earlier tests, TinkerGlass's sources and public documents. **Nothing here was tried on a unit.** Our rule stays: DJI's files are not changed. What the unit offers in general: [possibilities.md](possibilities.md).
+Desk study, 30 Dec 2026, from the saved firmware (Pro 01.00.0800, standard 01.00.0500), logs of earlier tests, TinkerGlass's sources and public documents. Tried on a unit since then: temperature, the power mode and the gyro, which free04 now offers ([data.md](data.md)). The rest was not. Our rule stays: DJI's files are not changed. What the unit offers in general: [possibilities.md](possibilities.md).
 
 | Idea | Verdict | First step |
 |---|---|---|
-| [Temperature, automatic low power](#temperature-and-low-power) | **Reading: yes.** Switching: likely | read the log live |
+| [Temperature, automatic low power](#temperature-and-low-power) | **Reading: works** (`au_stats`). Switching: likely | find the command |
 | [Flight controller](#flight-controller) | SBUS: no. **Over USB: promising** | USB host test |
 | [USB microphone](#usb-microphone) | **promising** | USB host test |
 | [Gyro to the goggles](#gyro) | **works**, about 5 ms from chip to goggles mod: read from shared memory | the `au_gyro` mod |
@@ -89,16 +89,18 @@ The camera program uses the gyro for stabilisation and writes motion data into t
 2. DJI's bus: the chip sends the samples to the camera program there, without the log's delay. Tested on 30 Dec 2026: the chip answers a program of ours and accepts its request, but sends the samples to the camera only. So this way needs our library in the camera program, see 3.
 3. Our library inside the camera program, which passes on a copy of each message. DJI's own start script loads an add-on library the same way (`LD_PRELOAD=libdcam_hook.so`), so no DJI file has to change. Tried on 30 Dec 2026, **does not work** from a mod: SELinux refuses the camera's hardware to programs we start, and the camera does not recover from a restart until the whole unit restarts ([log](hardware-log.md#the-camera-program-with-a-library-of-ours-does-not-work-this-way)). It would have to be in place at the first start of the camera at power-on, where a mistake costs the picture on every start. Not planned.
 4. The flight controller's own gyro over [USB](#flight-controller). Dropped: it sits too far from the camera.
-5. The memory the motion chip shares with Linux. The chip's messages for the camera can be read there without touching the camera program: 200 messages a second, 0.2 ms old, on the bench ([data.md](data.md#gyro-and-acceleration)). Works on a Pro .0800; not yet measured with the camera filming, standard O4 not checked.
+5. The memory the motion chip shares with Linux. The chip's messages for the camera can be read there without touching the camera program: 200 messages a second, 0.2 ms old, on the bench ([data.md](data.md#gyro-and-acceleration)). Works on both models, also while filming: this is `au_gyro`.
 
 Load: angles 200 times a second are 16 bytes each, 3 KB/s; raw gyro at 1 kHz 12 KB/s. Both fit.
 For stabilising a screen cast the hard part is timing: each sample must be matched to its picture frame, to a few milliseconds. The frame number in the log should give that. The stabilised picture must be cropped. Rolling the PC side on recorded files first shows whether the timing is good enough.
 
 ## Temperature and low power
 
-**Temperature: readable now.** DJI's system log on the Pro lists five sensors: main chip (`e3t`), radio chip (`s2`), radio amplifier (`rf`), memory (`nand`) and the board (`ntc`). In our tests on the bench they ran from 31 to 64 °C. The values come about every 6 seconds and look like tenths of a degree (`370` = 37.0 °C). Our mods can read the log.
+**Temperature: works,** offered by `au_stats`. DJI's system log on the Pro lists five sensors: main chip (`e3t`), radio chip (`s2`), radio amplifier (`rf`), memory (`nand`) and the board (`ntc`). In our tests on the bench they ran from 31 to 64 °C. The values come about every 6 seconds and look like tenths of a degree (`370` = 37.0 °C). Our mods can read the log.
 
 The same log has `motor_status` and `temp_status` every 5 seconds. `motor_status` was 0 in all our tests, always with motors off, so its value when armed still has to be seen.
+
+**Power mode: works,** offered by `au_stats` as `lowpower`.
 
 **Switching: likely.** The camera service has a command to turn low power mode on and off, and low power is a video mode of its own (1080p at 30). Missing: the command's number, found by listening while the goggles' menu switches it.
 

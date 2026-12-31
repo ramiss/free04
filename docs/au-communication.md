@@ -8,7 +8,7 @@ goggles mod ── f4link.h ── AU Comms  ))) radio (((  link mod ── f4li
 
 Both ends use the same header, [`device/sdk/f4link.h`](../device/sdk/f4link.h). Copy it into your mod; it has no other dependencies.
 
-> Tested end to end on a PC with a simulated radio. Live data and the camera's gyro have also run on hardware, from the O4 to a separate program on the goggles. Other messages between two mods of your own have not yet.
+> On hardware: requests from the goggles to O4 mods and their answers, live data, and the camera's gyro in a separate program on the goggles. Messages between two mods of your own take the same way, but have only been tested with a simulated radio.
 
 ## Start
 
@@ -55,6 +55,16 @@ if (r == 1 && m.op == F4L_MSG && f4link_is(&m, "au_stats")) { /* "up=812,cpu=31,
 ```
 
 With `f4link_listen`, check with `f4link_is` whose message it is.
+
+The same answer tells your mod which air unit it deals with, so that it can adapt:
+
+| Key | Use it to |
+| --- | --- |
+| `model` | tell the O4 Air Unit Pro (`5305`) from the O4 Air Unit (`530`) |
+| `gyro_chip`, `gyro` | know the motion chip: `ICM-40609-D` or `MPU-6600`, and DJI's number for it |
+| `lowpower` | wait for full power (`0`) before you count on low latency or much bandwidth |
+
+Any key can be missing, also for the first half minute after power-on. Ask again then.
 
 ## The camera's gyro
 
@@ -158,7 +168,7 @@ O4 Air Unit Pro (.0800) and Goggles 3, on the bench, from the motion chip's time
 | messages per second | 200, none missed | about 185: the O4 reads some too late |
 | lost on the radio | none | none |
 
-These delays are uncertain by about 3.5 ms (4.5 ms in low power mode), because the two clocks were still matched by asking over the link. Since version 0.10.0 they come from DJI's radio, which keeps both within about 0.1 ms. A first check with that, in low power mode: 4.9 ms typical, 99 of 100 within 8 to 13 ms (15 s only). Recording did not make a clear difference. Behind several brick walls with the antennas covered, in full power mode: typically 4.5 to 5.6 ms, 99 of 100 within 8 to 14 ms, 20 readings missing. About once a minute everything came 0.13 to 0.43 s late, with nothing lost: DJI's menu on the goggles stood still, and the thread that hands us the messages with it, often just after the goggles were put on or taken off. From version 0.12.0 our messages have a thread of their own there (passed in the simulation, not yet on the goggles). Test in the mode you will use.
+These delays are uncertain by about 3.5 ms (4.5 ms in low power mode), because the two clocks were still matched by asking over the link. Since version 0.10.0 they come from DJI's radio, which keeps both within about 0.1 ms. A first check with that, in low power mode: 4.9 ms typical, 99 of 100 within 8 to 13 ms (15 s only). Recording did not make a clear difference. Behind several brick walls with the antennas covered, in full power mode: typically 4.5 to 5.6 ms, 99 of 100 within 8 to 14 ms, 20 readings missing. About once a minute everything came 0.13 to 0.43 s late, with nothing lost: DJI's menu on the goggles stood still, and the thread that hands us the messages with it, often just after the goggles were put on or taken off. Since version 0.12.0 our messages have a thread of their own there, and go on meanwhile. Test in the mode you will use.
 
 ### Send live data yourself
 

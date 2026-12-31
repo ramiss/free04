@@ -1,7 +1,7 @@
 # What mods can reach on the O4 Air Unit Pro
 
-From the saved firmware .0800 and read-only looks at a running unit, 30 Dec 2026. The standard O4 has not been
-checked for any of this. DJI's files stay untouched in everything below unless it says otherwise.
+From the saved firmware .0800 and read-only looks at a running Pro, 30 Dec 2026. On the standard O4 only what free04
+offers was checked ([data.md](data.md)). DJI's files stay untouched in everything below unless it says otherwise.
 
 - **Proven**: done, or read on the running unit.
 - **Likely**: the parts are there and running, and the security policy seems to allow it. Not tried.
@@ -9,12 +9,12 @@ checked for any of this. DJI's files stay untouched in everything below unless i
 
 ## Ideas looked at, and the outcome
 
-Desk study, 30 Dec 2026; nothing in this table has been tried on a unit, except where it says so. Reasons and sources: [feasibility.md](feasibility.md).
+Desk study, 30 Dec 2026; most of it has not been tried on a unit. **Works** means it runs. Reasons and sources: [feasibility.md](feasibility.md).
 
 | Idea | Outcome | Open, or next |
 |---|---|---|
-| Read the temperature | **Yes.** DJI's log on the Pro has five sensors, about every 6 seconds | read it live |
-| Low power mode by itself when too warm and not armed | **Likely.** The motor state is in the same log | the command that switches low power; what the motor state says when armed |
+| Read the temperature | **Works**: `au_stats`, five sensors from DJI's log, about every 6 seconds | none |
+| Low power mode by itself when too warm and not armed | **Likely.** The motor state and the power mode are read already (`au_stats`: `motor`, `lowpower`) | the command that switches low power; what the motor state says when armed |
 | Mods talk to the flight controller | Taking over SBUS: **very probably not**, it seems to end in the radio chip. A USB cable to the flight controller: **promising**, driver present, no new Betaflight driver | USB host test; whether Betaflight still arms |
 | USB microphone, sound to the goggles | **Promising.** 8 KB/s is enough. Recording as `.m4a`; live sound over Bluetooth trails the picture | USB host test; a Bluetooth mod |
 | Gyro to the goggles, later the PC | **Works**: `au_gyro`, 14 KB/s, 1000 orientations a second with their time and the video frame, about 5 ms old in full power mode ([guide](au-communication.md#the-cameras-gyro)) | a delayed picture on the receiving side |
@@ -31,7 +31,7 @@ One test decides three of them: whether the O4's USB-C port can work as a host.
 | | |
 |---|---|
 | CPU | 4 Arm Cortex-A55 cores at 1.2 GHz, Linux 5.4 |
-| Memory | 533 MB, about 180 MB available with the camera idle in standby |
+| Memory | 533 MB, about 180 MB available with the camera idle in standby. The standard O4: 367 MB, about 80 MB available |
 | Storage for mods | 57 MB `/data`, 55 MB free |
 | Main chip | DJI "E3T": system, camera, video and neural network in one |
 | Neural network | 2 DSP cores of the E3T; `dji_nn_server` runs all the time with one scene model, 256×256 input |
@@ -46,7 +46,8 @@ Our programs run as root in DJI's own `dji_services` security context.
 
 | Data | How | State |
 |---|---|---|
-| CPU, memory, storage, temperature | system files | proven, on the goggles' card (temperature: no sensor file readable, but DJI's log has five sensors, see [feasibility.md](feasibility.md)) |
+| CPU, memory, storage, temperature | system files | proven, on the goggles' card (temperature from DJI's log) |
+| Model, type of the gyro chip, low power mode | DJI's logs and properties, by `au_stats` | proven |
 | Recording started/stopped, file name, size | recording folder | proven |
 | What the radio can carry now, about once a second | DJI's shared link file, read only | proven readable; the values seen in DJI's log |
 | Link up, delay and loss to the goggles | our own messages | proven |

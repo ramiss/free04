@@ -42,7 +42,7 @@ DJI's bus library needs more than 64 open files while it loads, else `dlopen` sa
 
 Found and fixed on the way: XML identification not served; shell lines run two or three times; a line right after another is refused; `flock` does not work in Android's shell; programs can't run from `/data` in DJI's domains; no socket files.
 
-Not tested: update mode, rollback, uninstall, charger mode, standard O4, the web page with a real unit, memory guard.
+Not tested that day: update mode, rollback, uninstall, charger mode, standard O4, the web page with a real unit, memory guard. Uninstall was tested later by the owner; no logs were kept.
 
 ## Live demo, O4 Pro .0800 and Goggles 3, 30 Dec 2026 16:16-16:20
 
@@ -288,7 +288,7 @@ O4 Pro, 01.00.0800, 31 Dec 2026, 12:07 to 12:13, on a Raspberry Pi's USB port, n
 | Boot start | our start script ran 9.8 s after power-on and queued the next start again |
 | Power | no restart of its own in 5 minutes |
 | Diagnostics | 144 KB in 4.6 s. Before, they never arrived, on battery either: our USB read was larger than the block due, and a block of whole packets does not end such a read. Fixed in `core/adb.js` |
-| Not tried | the install itself, and the standard O4 |
+| Not tried here | the install itself, and the standard O4: see the next sections |
 
 ### First install through the web page
 
@@ -329,7 +329,7 @@ O4 Air Unit (standard / lite), 01.00.0500, Core Mod 0.2.3-d3ea3375 through tinka
 | Parts | AU Stats only; that version left out Goggles link and Recording name |
 | Open | first start from the battery |
 
-From Core Mod 0.2.4 on, Goggles link and Recording name are core parts there, too. Compared before that, in the saved firmware of the standard O4 (01.00.0400 and 01.00.0500) and the Pro (01.00.0800): the nine functions of `libduml_frwk.so` that the link uses differ in the addresses of their texts only, `libwlm.so` has the same functions, and `dji.json` has the same routes. Not run on a standard O4 yet.
+From Core Mod 0.2.4 on, Goggles link and Recording name are core parts there, too. Compared before that, in the saved firmware of the standard O4 (01.00.0400 and 01.00.0500) and the Pro (01.00.0800): the nine functions of `libduml_frwk.so` that the link uses differ in the addresses of their texts only, `libwlm.so` has the same functions, and `dji.json` has the same routes. It runs there: see the next sections.
 
 ## Standard O4: first starts from the battery, the kernel kills our programs
 
@@ -370,4 +370,4 @@ Core Mod 0.2.6-e2305c30, AU Comms 0.16.x, 17:12 to 17:16 unit time, read on the 
 - Nothing was killed. Lowest free memory 45 MB, when the recording began: 1 MB less than without Camera gyro.
 - Radio's offer: 8.9 to 10.1 Mbit/s in low power mode, 120 to 126 at full power, with or without recording; 15 and 19 for the first 3 s of the connection.
 - **The power mode itself** is in DJI's system log, not to be guessed from the radio's offer: `power_ctrl: sdr_comm_set: ... agent_type SDR, power_level 1` is low power mode, 0 full power, 5 off (USB). It is written at each change and again every few seconds. All 286 readings of the offer in this unit's log fit; a Pro .0800 writes the same line with 1 in low power mode (65 of 65). The camera's side of it: `sysmode_scene_change`, `active` (low power) or `perf_mode`.
-- Core Mod 0.2.7-2f0684cb with AU Comms 0.16.3, same unit and day: the card's bandwidth notice, driven by `lowpower`, followed the Control menu's low power switch (seen by the owner). Not checked on a Pro yet.
+- Core Mod 0.2.7-2f0684cb with AU Comms 0.16.3, same unit and day: the card's bandwidth notice, driven by `lowpower`, followed the Control menu's low power switch (seen by the owner). The same on an O4 Pro, tested by the owner afterwards; no logs were kept.
