@@ -1,0 +1,136 @@
+{
+ "schema": 1,
+ "release": "0.2.7",
+ "mods": [
+  {
+   "id": "au_gyro",
+   "name": "Camera gyro",
+   "version": "0.2.2",
+   "summary": "Sends the camera's orientation to the goggles, 1000 times a second and a few milliseconds old, while a mod there listens. Only reads memory.",
+   "maturity": "alpha",
+   "core": false,
+   "default": true,
+   "requires": [
+    "link"
+   ],
+   "models": null
+  },
+  {
+   "id": "au_stats",
+   "name": "AU Stats",
+   "version": "0.4.0",
+   "summary": "Measures CPU, memory, storage and temperature. Shows them live on the web page, and sends them to the goggles when asked.",
+   "maturity": "alpha",
+   "core": true,
+   "default": true,
+   "requires": [],
+   "models": null
+  },
+  {
+   "id": "link",
+   "name": "Goggles link",
+   "version": "0.5.2",
+   "summary": "Carries messages between mods on the air unit and mods on the goggles. Sends nothing in Race Mode unless you allow it on the goggles.",
+   "maturity": "alpha",
+   "core": true,
+   "default": true,
+   "requires": [],
+   "models": null
+  },
+  {
+   "id": "recname",
+   "name": "Recording name",
+   "version": "0.1.1",
+   "summary": "Tells the goggles the file name of the air unit's current recording. Only looks at the recording folders.",
+   "maturity": "alpha",
+   "core": true,
+   "default": true,
+   "requires": [
+    "link"
+   ],
+   "models": null
+  }
+ ],
+ "files": [
+  {
+   "path": "f4d",
+   "size": 16904,
+   "sha256": "216fc17af4e6085e77a42d5f3d20adbc56fd210414c91fc4a346ae409420ddeb"
+  },
+  {
+   "path": "f4kick",
+   "size": 10608,
+   "sha256": "61fa26cc03761ede2645a9b5f94659a7df6a9221c89def51713d78dad4f815c4"
+  },
+  {
+   "path": "mods/au_gyro/bin/au_gyro",
+   "size": 15360,
+   "sha256": "c976b881d3293185d7ee557e0ad73cbf9c23deb4a6eac5d32c3d4bbd7e6ca83e"
+  },
+  {
+   "path": "mods/au_gyro/mod.conf",
+   "size": 28,
+   "sha256": "a15b370ee14c8c6b6fe182bd95819b28c3626d613aef08eaf30b39eea7345764"
+  },
+  {
+   "path": "mods/au_stats/bin/au_stats",
+   "size": 18680,
+   "sha256": "704d3f04ce383334f884c9577f98027c157f20b92cbbd06ac4bff452e75b438d"
+  },
+  {
+   "path": "mods/au_stats/mod.conf",
+   "size": 36,
+   "sha256": "f2a3b0ede0f0d7c39ed1a85394a51543ee1a254b642f485b64942e882d059430"
+  },
+  {
+   "path": "mods/link/bin/f4linkd",
+   "size": 55416,
+   "sha256": "a040255bda4176e4225ffd21522053805ab8b9a537abc447c6010b65194874d8"
+  },
+  {
+   "path": "mods/link/mod.conf",
+   "size": 57,
+   "sha256": "983982951be6adfb6d93d8caad2c8992b3211eaf1dcd139b9b055c3a144fd971"
+  },
+  {
+   "path": "mods/recname/bin/recname",
+   "size": 10496,
+   "sha256": "895706f837522439266cf910a5ae4b574f5b3de92e909a376248dfedc19aa0a8"
+  },
+  {
+   "path": "mods/recname/mod.conf",
+   "size": 35,
+   "sha256": "28635fd767ab15712bd6a988f34cc7a64b66f8d7d0821e392f80a60dca1247e3"
+  },
+  {
+   "path": "sys/boot.sh",
+   "size": 4466,
+   "sha256": "2ba46b5d23d6425ddf3835cc770cf4f0e67390e703afc6d006a79f7a1b8e2ec5"
+  },
+  {
+   "path": "sys/common.sh",
+   "size": 6230,
+   "sha256": "8402ca6d72f9a363f3917b7ba7a65885205c39d1b7ca0825fd4fbd0ac97f0be5"
+  },
+  {
+   "path": "sys/ctl.sh",
+   "size": 11116,
+   "sha256": "ea39e2d327e655d73033c0427e7b1d3e8eca080deccf5378a295361e56f91d74"
+  },
+  {
+   "path": "sys/known",
+   "size": 207,
+   "sha256": "b8c92aa17bebf807f31963658be64c32ffc341906e9125db06365038dd0fc106"
+  },
+  {
+   "path": "sys/mods.sh",
+   "size": 1595,
+   "sha256": "02274d42ed369edb990e0fd399604962b63499cdf52bc684d77d7249a8ea7ae6"
+  },
+  {
+   "path": "sys/update.sh",
+   "size": 2472,
+   "sha256": "663503c857eb5c71275e5adecba0cc50e335c56b7ef98d785e26c77a3153af0e"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "id": "au_stats", "name": "AU Stats", "version": "0.4.0", "maturity": "alpha", "core": true,
+  "summary": "Measures CPU, memory, storage and temperature. Shows them live on the web page, and sends them to the goggles when asked.",
+  "program": { "name": "au_stats", "src": ["src/au_stats.c"] },
+  "memory_mb": 16
+}

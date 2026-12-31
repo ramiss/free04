@@ -1,0 +1,18 @@
+{
+  "name": "free04",
+  "version": "0.2.7",
+  "webVersion": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "description": "Persistent root and a safe mod platform for the DJI O4 Air Unit and O4 Air Unit Pro",
+  "engines": { "node": ">=22" },
+  "bin": { "free04": "cli/free04.js" },
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:page": "node test/page.mjs",
+    "web": "node tools/serve.js"
+  },
+  "optionalDependencies": { "usb": "^2.14.0" }
+}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://www.google-analytics.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Tinkairunit</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="demo" class="demo" hidden>
+  <p><strong>Simulation.</strong> No real unit is involved and nothing is sent over USB. <a href="./">Leave the simulation</a></p>
+  <div class="row">
+    <label for="case">Situation</label> <select id="case"></select>
+    <button type="button" id="demo-unplug">Simulate unplugging</button>
+  </div>
+</div>
+
+<header>
+  <h1>Tinkairunit</h1>
+  <p>Root access and mods for your own O4 Air Unit (Pro and Standard / lite), over USB, from this browser.</p>
+</header>
+
+<div class="bar" id="bar">
+  <p id="summary" role="status">Loading…</p>
+  <div id="working" hidden>
+    <p id="working-text" role="status"></p>
+    <progress id="working-bar" max="1" aria-labelledby="working-text"></progress>
+  </div>
+</div>
+
+<noscript><p class="box danger">This page needs JavaScript.</p></noscript>
+
+<main>
+<div class="steps">
+  <ol id="path" class="path" aria-label="Steps">
+    <li data-step="connect">Connect</li><li data-step="root">Root</li><li data-step="install">Install</li><li data-step="ready">Boot start and mods</li>
+  </ol>
+
+  <section id="problem" class="box danger" role="alert" tabindex="-1" hidden>
+    <h2 id="problem-title"></h2>
+    <p id="problem-text" class="said"></p>
+    <ul id="problem-tips"></ul>
+    <div class="row"><button type="button" id="problem-close">Close this message</button><button type="button" data-act="report">Download diagnostics</button></div>
+  </section>
+  <p id="notice" class="box good" role="status" hidden></p>
+
+  <section id="grant" class="box warn" hidden>
+    <h2>The browser needs your permission again</h2>
+    <p>The unit came back as a new USB device, or is still on its way. Choose it once more to go on.</p>
+    <div class="row"><button type="button" class="primary" id="grant-pick">Choose the unit again</button><button type="button" id="grant-cancel">Stop waiting</button></div>
+  </section>
+
+  <p id="source">Find the code and documentation at our GitHub: <a href="https://github.com/ramiss/free04" target="_blank" rel="noopener">https://github.com/ramiss/free04</a></p>
+
+  <section id="risk" class="box danger" hidden>
+    <h2>Read this first</h2>
+    <p><strong>While this tool uses the same safeguards as Tinkerglass, a modified air unit can be bricked. There is no known way to recover one, and the warranty is gone.</strong> Use this only on a unit that is yours and that you can afford to lose.</p>
+    <p>Connecting via USB only will ask for temporary root access to see status and what is installed. Alternatively connect while under battery power. Installing (option after you connect) is the first step that changes the unit for good.</p>
+    <p><strong>This page has installed free04 on multiple O4 (lite) and O4 Pro units on the bench, but has not been flight tested to date (12/31/2026).</strong></p>
+  </section>
+
+  <section data-on="connect" hidden>
+    <h2>Connect the unit</h2>
+    <p>Plug the unit into USB and connect only this one DJI device. USB power is enough; no battery is needed. The page reads the model and the firmware. If root is off, it then asks how to check what is installed: with temporary root, or with the battery.</p>
+    <p id="no-usb" class="box warn" hidden></p>
+    <button type="button" class="primary" data-act="connect">Connect</button>
+    <h3>Supported</h3>
+    <ul id="supported"></ul>
+  </section>
+
+  <section data-on="unsupported" hidden>
+    <h2>This device is not supported</h2>
+    <p id="unsupported-why" class="said"></p>
+    <p>Nothing was changed. Goggles and other DJI devices show up in the same USB list, so check that you chose the air unit. An unknown firmware is refused because the tool was never checked against it.</p>
+    <button type="button" class="primary" data-act="connect">Connect another device</button>
+  </section>
+
+  <section id="firmware-card" class="box warn" hidden>
+    <h2 id="firmware-title"></h2>
+    <p id="firmware-text"></p>
+    <details id="firmware-how"><summary>How to update</summary>
+    <ol>
+      <li id="firmware-mode">free04 is on this unit: turn on update mode first (under “DJI firmware update” below).</li>
+      <li>Press Disconnect on this page.</li>
+      <li class="win">On Windows, <a href="#driver-back">give DJI Assistant 2 its driver back</a>.</li>
+      <li>Update with DJI Assistant 2 to <strong class="firmware-want"></strong>. If it offers only a newer version, leave the unit as it is: this page refuses firmware that was not tested.</li>
+      <li>Let the unit finish. Then do a full power-off, battery and USB.</li>
+      <li class="win">On Windows, <a href="#usb-help">set WinUSB for interface 4 again</a>.</li>
+      <li>Connect here again.</li>
+    </ol></details>
+  </section>
+
+  <section data-on="root install ready" id="auto-card" class="next" hidden>
+    <h2 id="auto-title"></h2>
+    <p id="auto-text"></p>
+    <ul id="auto-list">
+      <li id="auto-root">turns on root ADB, and looks what is installed,</li>
+      <li>installs the <strong>free04 Core Mod</strong>, or updates it: root at power-on, the mod launcher, and <span id="auto-mods"></span>,</li>
+      <li id="auto-watch"></li>
+      <li id="auto-boot"></li>
+    </ul>
+    <p id="auto-lost" class="box warn" hidden></p>
+    <label class="ack" id="auto-ack"><input type="checkbox" data-ack> <span>I understand that this writes to the unit, that it can brick it for good, and that nobody but me is responsible for it.</span></label>
+    <button type="button" class="primary" data-act="auto" id="auto-button"></button>
+    <p id="auto-fail">If anything fails on the way, boot start stays off and the next power-on is stock. The single steps are below.</p>
+  </section>
+
+  <section data-on="unread" hidden>
+    <h2>State unknown</h2>
+    <p>The unit is connected, but its state could not be read.</p>
+    <button type="button" class="primary" data-act="refresh">Read the state again</button>
+  </section>
+
+  <p id="new-firmware" class="box warn" hidden></p>
+
+  <section data-on="ready" class="next" hidden>
+    <h2>Next step</h2>
+    <p id="next"></p>
+    <p class="win">Want to use DJI Assistant 2 again? <a href="#driver-back">Give it its driver back</a>.</p>
+  </section>
+
+  <section data-on="ready" hidden>
+    <h2>Boot start</h2>
+    <p id="boot-now"></p>
+    <p id="boot-note" class="box warn" hidden></p>
+    <div class="choices">
+      <button type="button" data-act="boot-on"><b>On</b><span>Root ADB and the mods, at every power-on.</span></button>
+      <button type="button" data-act="boot-once"><b>Next power-on only</b><span>One start, then stock again. Good for a first try.</span></button>
+      <button type="button" data-act="boot-off"><b>Off</b><span>The next power-on is stock. The files stay on the unit.</span></button>
+    </div>
+  </section>
+
+  <section data-on="install ready" id="mods-card" hidden>
+    <h2>Mods</h2>
+    <p id="o4mod" class="box warn" hidden>The predecessor <code>o4mod</code> is on this unit. The unit refuses to install free04 while o4mod is enabled. Remove it first with its own command, <code>o4mod.py uninstall</code>, then connect again.</p>
+    <div id="bundle-problem" class="box danger" hidden><p id="bundle-problem-text" class="said"></p><button type="button" data-act="bundle">Load the files again</button></div>
+    <p id="mods-now"></p>
+    <ul id="mods" class="mods"></ul>
+    <p id="pick-diff" role="status"></p>
+    <label class="ack" id="mods-ack"><input type="checkbox" data-ack> <span>I understand that this writes to the unit, that it can brick it for good, and that nobody but me is responsible for it.</span></label>
+    <div class="row">
+      <button type="button" class="primary" data-act="mods-update" id="mods-update">Update mods</button>
+      <button type="button" data-act="mods-on" id="mods-start">Start the mods</button>
+    </div>
+  </section>
+
+  <section data-on="install" hidden>
+    <h2>Only try it, without boot start</h2>
+    <p>Once root is on, root ADB works until the unit is powered off. If that is all you need, you are done.</p>
+    <p>The button installs the same as above, and runs it until the next power-off. Boot start stays off, so the next power-on is stock.</p>
+    <button type="button" data-act="install">Install without boot start</button>
+  </section>
+
+  <section data-on="ready" hidden>
+    <h2>DJI firmware update</h2>
+    <p>Update mode tries to keep root across a DJI firmware update. The mods stay off until you install again.</p>
+    <ol>
+      <li>Turn on update mode here, then disconnect and update with DJI Assistant 2. <span class="win">On Windows it needs <a href="#driver-back">its own driver back</a> first.</span></li>
+      <li>Let the unit finish. Then do a full power-off, battery and USB, before you judge the result.</li>
+      <li>Connect here and install again for the new firmware.</li>
+    </ol>
+    <p>If the new firmware is not in the supported list, this page installs nothing on it. While root ADB is still on, you can read the log, turn boot start off and uninstall.</p>
+    <button type="button" data-act="update-on">Turn on update mode</button>
+  </section>
+
+  <section data-on="ready" hidden>
+    <h2>Log</h2>
+    <div class="row"><button type="button" data-act="log">Read the log</button><button type="button" id="log-copy">Copy</button><button type="button" id="log-save">Download</button></div>
+    <pre id="log" tabindex="0" aria-label="Log of the unit" hidden></pre>
+  </section>
+
+  <section id="report-card">
+    <h2>Diagnostics</h2>
+    <p>One ZIP file for a problem report. It only reads, and it stays on your computer until you send it to someone. <span id="report-scope"></span></p>
+    <label class="ack"><input type="checkbox" id="report-dji" checked> <span>With the latest part of DJI’s own logs (system, camera, radio, update, crashes). Known serial numbers are removed, but these logs can still hold identifiers: send the file only to people you trust, and do not post it in public.</span></label>
+    <button type="button" data-act="report">Download diagnostics</button>
+  </section>
+
+  <section data-on="ready" hidden>
+    <h2>Maintenance</h2>
+    <dl class="tools">
+      <div><dt><button type="button" data-act="rollback">Go back one release</button></dt><dd id="rollback-text"></dd></div>
+      <div><dt><button type="button" data-act="reset">Clear the failure counts</button></dt><dd id="reset-text"></dd></div>
+      <div><dt><button type="button" data-act="reboot">Restart the unit</button></dt><dd>Temporary root ends. What comes back depends on boot start.</dd></div>
+      <div><dt><button type="button" class="risky" data-act="uninstall">Uninstall free04</button></dt><dd>Removes everything free04 wrote, including the log. The unit is stock after the next start.</dd></div>
+    </dl>
+  </section>
+</div>
+
+<aside>
+  <section>
+    <h2>State of the unit</h2>
+    <dl id="state" class="state"></dl>
+    <div class="row"><button type="button" data-act="disconnect">Disconnect</button></div>
+  </section>
+  <section id="usage-card" hidden>
+    <h2>Usage, live</h2>
+    <dl id="usage" class="usage"></dl>
+    <p id="usage-note"></p>
+  </section>
+  <section>
+    <h2>What this page did</h2>
+    <ol id="history" class="history"></ol>
+    <p id="history-none">Nothing yet.</p>
+  </section>
+</aside>
+
+<div class="help">
+  <h2>Good to know</h2>
+  <details><summary>What is temporary and what is written</summary>
+    <ul>
+      <li><strong>Connect</strong> asks for the model and the firmware. If root is off, you choose how the page checks what is installed: temporary root or a start from the battery.</li>
+      <li><strong>Temporary root</strong> writes nothing that lasts. It is gone after a power-off.</li>
+      <li><strong>Install</strong> writes the folder <code>/data/free04</code>.</li>
+      <li><strong>Boot start on</strong> also puts one command into DJI’s own start hook.</li>
+      <li>No system, vendor or boot partition is ever written.</li>
+    </ul></details>
+  <details><summary>How a failed start is caught</summary>
+    <ul>
+      <li>If a start fails or loses power half way, the next boot is stock.</li>
+      <li>Pulling the battery within the first seconds, for example to silence a beeper, does not count, however often. Pulled a little later, free04 skips one start and comes back by itself.</li>
+      <li>Two failed starts pause boot start until you clear the failure counts.</li>
+      <li>Firmware that is not in the supported list is refused.</li>
+      <li>Mods run as separate processes with limits, and are switched off after repeated crashes.</li>
+    </ul>
+    <p>These lower the risk. They do not remove it.</p></details>
+  <details><summary>The goggles’ side</summary>
+    <p>To see the air unit’s readings on DJI Goggles 3 and to use its data in other mods, the goggles need TinkerGlass and the mod <strong>AU Comms (Tinkerglass mod)</strong>. While USB is plugged in, the air unit does not connect to the goggles. Unplug it to see something.</p></details>
+  <details><summary>Power and heat</summary>
+    <ul>
+      <li>On battery, always have the antennas on and a fan on the unit.</li>
+      <li>A full power-off means battery <em>and</em> USB off. While one of them is connected the unit may keep running.</li>
+      <li>With USB power only, the unit is in charger mode: no camera and no radio. Mods do not run; they start with the battery.</li>
+    </ul></details>
+  <details id="usb-help"><summary>USB trouble: drivers, adb, permissions</summary>
+    <p>Close DJI Assistant 2, and stop a running adb server with <code>adb kill-server</code>. Only one program can hold the unit’s USB connection.</p>
+    <h3>Windows</h3>
+    <ol>
+      <li>Start <strong>Zadig</strong> and tick Options → List All Devices.</li>
+      <li>Choose “BULK Interface (Interface 4)” with USB ID <code>2CA3 0020 04</code>. Leave every other entry alone.</li>
+      <li>Select <strong>WinUSB</strong>, press Replace Driver, then replug the unit.</li>
+    </ol>
+    <p>The ADB interface gets its driver from Windows by itself. DJI Assistant 2 may no longer see the unit until it has its own driver back.</p>
+    <h3 id="driver-back" tabindex="-1">Windows: give DJI Assistant 2 its driver back</h3>
+    <ol>
+      <li>Close this page or press Disconnect. Leave the unit plugged in, and unplug other DJI devices: goggles look the same in the list.</li>
+      <li>Open <strong>Device Manager</strong> (right-click the Start button) and unfold <strong>Universal Serial Bus devices</strong>.</li>
+      <li>Double-click <strong>Bulk Interface</strong>. To be sure it is the right one: Details → Hardware Ids ends in <code>MI_04</code>.</li>
+      <li>Driver → <strong>Roll Back Driver</strong> → Yes.</li>
+      <li>Is that button grey? Update Driver → Browse my computer → Let me pick from a list, and choose the entry that is not WinUSB.</li>
+      <li>Replug the unit and start DJI Assistant 2.</li>
+    </ol>
+    <p>To use this page again later, set WinUSB with Zadig once more.</p>
+    <h3>Linux</h3>
+    <p>Put this line into <code>/etc/udev/rules.d/70-dji.rules</code>, run <code>sudo udevadm control --reload</code> and replug:</p>
+    <pre>SUBSYSTEM=="usb", ATTR{idVendor}=="2ca3", MODE="0660", TAG+="uaccess"</pre>
+    <h3>Browser</h3>
+    <p>Chrome or Edge on a computer, or Chrome on Android. Firefox and Safari have no WebUSB. The page must come over HTTPS or from localhost.</p></details>
+</div>
+</main>
+
+<footer>
+  <p>Tinkairunit with the <span id="release">free04 Core Mod</span> is free software under the GNU AGPL, version 3 or later, without any warranty. Web version <span id="web-version">unknown</span>. <a href="https://github.com/ramiss/free04" target="_blank" rel="noopener">Source code</a>.</p>
+  <p>Not affiliated with DJI. <span id="uncounted">Everything stays in this browser: no cookies, no tracking, no other servers.</span><span id="counted" hidden>Logs, serial numbers and diagnostics stay on your computer. This site counts visits with Google Analytics, without cookies: Google sees your IP address, the page view, the model and firmware of a connected unit, and which steps worked.</span></p>
+</footer>
+
+<dialog id="ask" aria-labelledby="ask-title" aria-describedby="ask-text">
+  <h2 id="ask-title"></h2><p id="ask-text"></p>
+  <div class="row"><button type="button" id="ask-no">Cancel</button><button type="button" id="ask-yes" class="primary"></button></div>
+</dialog>
+
+<dialog id="check" aria-labelledby="check-title">
+  <h2 id="check-title">Check what is installed</h2>
+  <p>Root status is undetermined because this unit isn’t booted from battery or isn’t rooted. Allow temporary root to continue, or check with the battery.</p>
+  <div id="check-choice">
+    <label class="ack"><input type="checkbox" id="check-root"> <span><strong>Continue with temporary root</strong></span></label>
+    <p>Temporary root is only in the unit’s memory (RAM) until it restarts or loses power. Nothing is installed or written to the device. (If free04 is on it already, it answers through a small temporary file in its own folder.)</p>
+  </div>
+  <div id="battery">
+    <h3>Check with the battery instead</h3>
+    <p>Just do these steps. The page notices each one and goes on by itself.</p>
+    <ol>
+      <li id="battery-1">Unplug USB.</li>
+      <li id="battery-2">Antennas on, and a fan blowing at the unit. Then plug in the battery.</li>
+      <li id="battery-3">Plug USB back in. Leave the battery on.</li>
+      <li id="battery-4">Wait 45 seconds while the unit starts.</li>
+    </ol>
+    <p id="battery-wait" role="status"></p>
+  </div>
+  <div class="row"><button type="button" id="check-no">Cancel</button><button type="button" id="battery-demo" hidden>Simulate these steps</button><button type="button" id="battery-pick" hidden>USB is in, but nothing happens</button><button type="button" id="check-yes" class="primary" hidden>Continue with temporary root</button></div>
+</dialog>
+</body>
+</html>

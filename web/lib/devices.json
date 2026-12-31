@@ -1,0 +1,23 @@
+{
+  "$comment": "Single source of truth for models, firmware and limits. A build that is not listed is refused. `persistent`: what was proven on hardware (docs/hardware-log.md). `recommended`: the newest one tested on that model.",
+  "usb": { "vendorId": 11427, "productId": 32, "duml": { "epOut": 4, "epIn": 5 } },
+  "models": {
+    "za530": {
+      "name": "O4 Air Unit", "product": "e3t_za530", "recommended": "01.00.0500",
+      "firmware": {
+        "01.00.03.00": { "build": "10.00.14.45", "label": "01.00.0300", "persistent": "tested" },
+        "01.00.04.00": { "build": "10.00.17.07", "label": "01.00.0400", "persistent": "tested" },
+        "01.00.05.00": { "build": "10.00.18.08", "label": "01.00.0500", "persistent": "tested" }
+      }
+    },
+    "za5305": {
+      "name": "O4 Air Unit Pro", "product": "e3t_za5305", "recommended": "01.00.0800",
+      "firmware": {
+        "01.00.04.00": { "build": "10.00.16.04", "label": "01.00.0400", "persistent": "one-boot" },
+        "01.00.07.00": { "build": "10.00.17.06", "label": "01.00.0700", "persistent": "one-boot" },
+        "01.00.08.00": { "build": "10.00.17.24", "label": "01.00.0800", "persistent": "tested" }
+      }
+    }
+  },
+  "limits": { "maxFailedStarts": 2, "healthSeconds": 35, "crashLimit": 3, "crashWindowSeconds": 120, "minFreeMemoryMB": 40, "logBytes": 262144 }
+}

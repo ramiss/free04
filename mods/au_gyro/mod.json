@@ -1,0 +1,6 @@
+{
+  "id": "au_gyro", "name": "Camera gyro", "version": "0.2.2", "maturity": "alpha", "default": true, "requires": ["link"],
+  "summary": "Sends the camera's orientation to the goggles, 1000 times a second and a few milliseconds old, while a mod there listens. Only reads memory.",
+  "program": { "name": "au_gyro", "src": ["src/au_gyro.c"], "flags": ["-lm"] },
+  "memory_mb": 16
+}

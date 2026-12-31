@@ -1,0 +1,4 @@
+bin=recname
+args=
+mem_mb=16
+core=1

@@ -1,0 +1,51 @@
+# free04 web page, for Apache (Bluehost). cPanel's "Directory Privacy" adds its password lines to
+# this same file: after uploading a new copy, check that the password is still asked for.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # not for the files a certificate authority fetches to check the domain
+  RewriteCond %{REQUEST_URI} !/\.well-known/
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+<IfModule mod_dir.c>
+  DirectoryIndex index.html
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType text/javascript .js
+  AddType application/json .json
+  AddType image/svg+xml .svg
+</IfModule>
+
+# Everything that is not part of the page itself (f4d, *.sh, mod.conf, ...) is sent as plain bytes
+# and never run.
+<FilesMatch "^(?!.*\.(html|css|js|json|svg)$).+$">
+  SetHandler default-handler
+  ForceType application/octet-stream
+</FilesMatch>
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(\.ht.*|.*\.md)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://www.google-analytics.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  Header always set Permissions-Policy "usb=(self)"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set X-Robots-Tag "noindex, nofollow"
+  # "no-cache" means: ask the server every time whether the copy is still current
+  Header set Cache-Control "no-cache"
+</IfModule>

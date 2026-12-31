@@ -1,0 +1,4 @@
+bin=au_stats
+args=
+mem_mb=16
+core=1

@@ -1,0 +1,4 @@
+bin=f4linkd
+args=host=1c00 set=7e id=04
+mem_mb=32
+core=1

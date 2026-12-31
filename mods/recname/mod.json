@@ -1,0 +1,6 @@
+{
+  "id": "recname", "name": "Recording name", "version": "0.1.1", "maturity": "alpha", "core": true, "requires": ["link"],
+  "summary": "Tells the goggles the file name of the air unit's current recording. Only looks at the recording folders.",
+  "program": { "name": "recname", "src": ["src/recname.c"] },
+  "memory_mb": 16
+}

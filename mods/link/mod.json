@@ -1,0 +1,6 @@
+{
+  "id": "link", "name": "Goggles link", "version": "0.5.2", "maturity": "alpha", "core": true,
+  "summary": "Carries messages between mods on the air unit and mods on the goggles. Sends nothing in Race Mode unless you allow it on the goggles.",
+  "program": { "name": "f4linkd", "src": ["src/f4linkd.c", "sdk/f4proto.c", "sdk/f4peer.c"], "flags": ["-ldl"], "args": ["host=1c00", "set=7e", "id=04"] },
+  "memory_mb": 32
+}

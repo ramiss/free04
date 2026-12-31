@@ -1,0 +1,9 @@
+node_modules/
+out/
+# private device data: never commit
+backups/
+*.img
+*.pcap
+*.tgz
+*.log
+snapshot*.txt
