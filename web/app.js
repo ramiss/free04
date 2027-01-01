@@ -6,7 +6,7 @@ import { firmwareAdvice, isCore, proven, releaseName, setupMods } from "./lib/un
 import { collect, zip } from "./lib/report.js";
 import { MEASUREMENT_ID, startAnalytics, track } from "./analytics.js";
 
-const WEB = "1.0.0-3d1eee27";      // written by tools/build.js
+const WEB = "1.0.0-c6358a94";      // written by tools/build.js
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
