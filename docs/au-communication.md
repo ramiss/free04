@@ -15,7 +15,7 @@ Both ends use the same header, [`device/sdk/f4link.h`](../device/sdk/f4link.h). 
 On the goggles, in your TinkerGlass `mod.json`:
 
 ```plaintext
-"requires": { "ramiss_au_comms": "^0.15.0" }
+"requires": { "ramiss_au_comms": ">=0.15.0 <1.0.0" }
 ```
 
 On the O4, in your free04 `mod.json`: `"requires": ["link"]`. How to write an O4 mod: [mods.md](mods.md).
