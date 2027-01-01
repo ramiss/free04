@@ -21,11 +21,12 @@
   AddType text/javascript .js
   AddType application/json .json
   AddType image/svg+xml .svg
+  AddType image/png .png
 </IfModule>
 
 # Everything that is not part of the page itself (f4d, *.sh, mod.conf, ...) is sent as plain bytes
 # and never run.
-<FilesMatch "^(?!.*\.(html|css|js|json|svg)$).+$">
+<FilesMatch "^(?!.*\.(html|css|js|json|svg|png)$).+$">
   SetHandler default-handler
   ForceType application/octet-stream
 </FilesMatch>

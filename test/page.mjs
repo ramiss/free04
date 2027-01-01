@@ -30,7 +30,7 @@ async function open(query) {
     click: async (act) => { const s = `[data-act=${act}]`; await until(`button ${act}`, `[...document.querySelectorAll('${s}')].some((b) => !b.disabled && !b.closest("[hidden]"))`); await js(`[...document.querySelectorAll('${s}')].find((b) => !b.disabled && !b.closest("[hidden]")).click()`); },
     idle: () => until("the end of the action", 'document.querySelector("#working").hidden', 30000),
     ack: () => js('const a=[...document.querySelectorAll("[data-ack]")].find((x) => !x.closest("[hidden]")); a.click()'),
-    shot: async (name) => { if (!shots) return; mkdirSync(shots, { recursive: true }); const r = await send("Page.captureScreenshot", { format: "png" }, sessionId); writeFileSync(join(shots, `${name}.png`), Buffer.from(r.result.data, "base64")); },
+    shot: async (name, width, height) => { if (width) await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false }, sessionId); if (!shots) return; mkdirSync(shots, { recursive: true }); const r = await send("Page.captureScreenshot", { format: "png" }, sessionId); writeFileSync(join(shots, `${name}.png`), Buffer.from(r.result.data, "base64")); },
     connect: async () => { await until("the page", 'document.querySelector("#release").textContent.includes("0.1.0")'); await p.click("connect"); await until("the popup or the end", 'document.querySelector("#check").open || (document.querySelector("#working").hidden && document.querySelector("#state").innerText.trim())'); if (await js('return document.querySelector("#check").open')) await js('document.querySelector("#check-root").click(); document.querySelector("#check-yes").click()'); await sleep(100); await p.idle(); },
     auto: async () => { await p.ack(); await p.click("auto"); await sleep(100); await p.idle(); },
   };
@@ -98,6 +98,12 @@ const TESTS = {
     const catcher = 'window.got=[]; const u=URL.createObjectURL; URL.createObjectURL=(b)=>{window.got.push(b.size); return u.call(URL,b)}; HTMLAnchorElement.prototype.click=function(){window.named=this.download}';
     const a = await sim("claim"); await a.connect(); is(await a.text("#problem-title"), /get hold/, "problem"); await a.js(catcher); await a.click("report"); await sleep(100); await a.idle(); is(await a.text("#notice"), /Without root/, "result");
     const p = await sim("installed"); await p.connect(); await p.js(catcher); await p.click("report"); await sleep(100); await p.idle(); is(await p.text("#notice"), /Diagnostics saved: \d\d files/, "result"); is(await p.js("return window.named"), /tinkairunit-diagnostics.*zip$/, "name"); await p.shot("6-diagnostics"); return p;
+  },
+  "the mods page: pictures, menu, version, and the way back": async () => {
+    const p = await open(""); await p.until("the page", 'document.querySelector("nav a[href=\'mods.html\']")'); is(await p.text("nav [aria-current]"), "Install", "where we are"); await p.js(`document.querySelector("nav a[href='mods.html']").click()`);
+    await p.until("the mods page", 'document.title.startsWith("Mods") && /^1\\.\\d+\\.\\d+-[0-9a-f]{8}$/.test(document.querySelector("#web-version").textContent)'); is(await p.text("nav [aria-current]"), "Mods", "where we are"); await p.js('for (const i of document.images) i.loading = "eager"');
+    await p.until("all pictures", 'document.images.length === 3 && [...document.images].every((i) => i.complete && i.naturalWidth === +i.getAttribute("width") && i.naturalHeight === +i.getAttribute("height"))'); is(await p.js('return document.documentElement.scrollWidth <= innerWidth'), true, "no sideways scrolling");
+    await p.shot("14-mods", 1200, 2700); await p.shot("15-mods-phone", 390, 5200); is(await p.js('return document.documentElement.scrollWidth <= 390'), true, "fits a phone"); await p.js('document.querySelector("nav a").click()'); await p.until("the install page", 'document.querySelector("#release")?.textContent.match(/Core Mod \\d/)'); await p.shot("16-start-phone", 390, 900); return p;
   },
   "the real page loads its files": async () => { const p = await open(""); await p.until("the release", 'document.querySelector("#release").textContent.match(/Core Mod \\d/)'); is(await p.js('return document.querySelector("#no-usb").hidden'), true, "WebUSB"); is(await p.text("#supported"), /O4 Air Unit Pro/, "list"); await p.shot("0-start"); return p; },
 };

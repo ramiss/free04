@@ -48,6 +48,10 @@ After connecting, the page compares the firmware with `recommended` in `contract
 
 Beside the steps the page shows model, firmware, root, release, boot start, mods, failed starts, power, and the type of the gyro chip. The gyro type and the live usage come from AU Stats, so they need free04 and battery power.
 
+## The Mods page
+
+`mods.html` shows the Core Mod, its parts and the goggles mods, with pictures from `images/`. It never touches USB. The menu at the top right of both pages leads from one to the other. A new mod gets its entry there by hand.
+
 ## Diagnostics
 
 **Download diagnostics** makes one ZIP and works at any time, also after a failed connection. `free04 report` does the same on the command line. It only reads.
@@ -66,15 +70,15 @@ Serial numbers of the unit, and everything else in the form of a DJI serial numb
 
 Copy the **contents of `web/`** by FTP, in binary mode, into the folder of your domain. For tinkairunit.org that is the folder cPanel shows as its *document root* under **Domains** (`public_html/` for the main domain of the account, otherwise a folder of its own):
 
-- `index.html`, `style.css`, `icon.svg`, `app.js`, `usb.js`, `advice.js`, `demo.js`, `analytics.js`
-- the folders `lib/` and `bundle/`, complete
+- `index.html`, `style.css`, `icon.svg`, `app.js`, `usb.js`, `advice.js`, `demo.js`, `analytics.js`, `mods.html`, `mods.js`
+- the folders `lib/`, `bundle/` and `images/`, complete
 - the hidden file **`.htaccess`** (turn on "show hidden files" in your FTP program and in cPanel's File Manager)
 
 For an update, delete `lib/` and `bundle/` on the server and upload them new, so that no old files stay behind.
 
 Then open `https://tinkairunit.org/`. Try `https://tinkairunit.org/?demo=1` first: it runs with a simulated unit and shows whether everything arrived. If "Install" reports that the site did not deliver a file (HTTP 403 or 404), the upload is incomplete or the host's firewall (ModSecurity) blocks that file name; ask your host to allow it for this folder.
 
-The footer shows the web version, for example `1.0.0-1a2b3c4d`: `webVersion` of `package.json` and a checksum of the page's files, written into `app.js` by the build. If it is not the one the build printed, the browser or the server still has an old copy. The diagnostics hold it too.
+The footer shows the web version, for example `1.0.0-1a2b3c4d`: `webVersion` of `package.json` and a checksum of the page's files, written into `app.js` and `mods.js` by the build. If it is not the one the build printed, the browser or the server still has an old copy. The diagnostics hold it too.
 
 ## Visitor statistics
 

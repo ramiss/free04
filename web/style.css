@@ -99,3 +99,22 @@ dialog .row { justify-content: end; }
 .tag { margin-left: .5rem; padding: .05rem .5rem; border: 1px solid var(--go); border-radius: 99px; font-size: .8rem; }
 .mods li > .row { flex: none; margin: 0; }
 .mods li.changes { border-left: 3px solid var(--go); padding-left: .6rem; }
+
+.top { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; justify-content: space-between; }
+nav { display: flex; gap: .25rem; }
+nav a { padding: .5rem .9rem; border-radius: 7px; color: var(--ink); text-decoration: none; font-weight: 600; }
+nav a:hover { background: var(--card); } nav [aria-current] { background: var(--go-bg); color: var(--go); }
+
+/* the mods page */
+main.wide { grid-template-columns: minmax(0, 1fr); }
+.wide > p, .group, .lead { margin: 0; } .group { margin-top: 1rem; font-size: 1.35rem; } .wide > .lead { margin-top: -.5rem; color: var(--soft); }
+.feature h3 { margin-top: 0; font-size: 1.15rem; } .cards h3 { margin-top: 0; }
+.cards section { display: flex; flex-direction: column; } .works { margin-top: auto; color: var(--soft); font-size: .925rem; }
+.cards, .feature, .shots { display: grid; gap: 1rem; align-content: start; }
+.feature { gap: 1.25rem; }
+figure { margin: 0; } figcaption { margin-top: .35rem; color: var(--soft); font-size: .925rem; }
+figure img { display: block; max-width: 100%; height: auto; border-radius: 10px; }
+.button { display: inline-block; padding: .6rem .9rem; border: 1px solid; border-radius: 7px; text-decoration: none; }
+.row > a { margin-right: .5rem; }
+@media (min-width: 40rem) { .cards, .shots { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 56rem) { .feature { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); } .feature.single { grid-template-columns: minmax(0, 1fr); } }

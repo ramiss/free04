@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://www.google-analytics.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Mods – Tinkairunit</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="mods.js"></script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Tinkairunit</h1>
+    <nav aria-label="Pages"><a href="./">Install</a><a href="mods.html" aria-current="page">Mods</a></nav>
+  </div>
+  <p>Mods for the O4 Air Unit and the DJI Goggles 3.</p>
+</header>
+
+<main class="wide">
+  <section class="feature">
+    <div>
+      <h2>free04 Core Mod <span class="tag">O4 and O4 Pro</span></h2>
+      <p>Root at every power-on and a home for mods, on your own air unit. One click installs it over USB, and the same button updates it.</p>
+      <ul>
+        <li><strong>The video comes first.</strong> You decide how much of its bandwidth mods may use, 3 % at the start.</li>
+        <li><strong>Silent in Race Mode</strong>, unless you allow messages.</li>
+        <li><strong>Built to fall back.</strong> A failed start is followed by a stock one, and a mod that keeps crashing is switched off.</li>
+        <li><strong>Easy to remove.</strong> One button uninstalls all of it.</li>
+      </ul>
+      <p class="row"><a class="button primary" href="./">Install the Core Mod</a> <a href="https://github.com/ramiss/free04" target="_blank" rel="noopener">Source code and documentation</a></p>
+    </div>
+    <figure><img src="images/live-card.png" width="494" height="565" alt="Live card in the goggles: CPU 37%, delay 21 ms, data 29 kbps, radio 9.4 Mbps, free memory and storage, O4 Air Unit Pro, gyro chip ICM-40609-D and the name of the current recording"><figcaption>The air unit’s readings, live in the goggles with AU Comms</figcaption></figure>
+  </section>
+
+  <h2 class="group">Additional Air Unit Mods</h2>
+  <div class="cards">
+    <section>
+      <h3>Goggles link <span class="tag">core</span></h3>
+      <p>Carries messages both ways between mods on the air unit and mods in the goggles, over the radio link you already fly with. When the signal gets weak, it sends less.</p>
+      <p class="works"><strong>Works on:</strong> O4 (lite), O4 Pro</p>
+    </section>
+    <section>
+      <h3>AU Stats <span class="tag">core</span></h3>
+      <p>CPU, memory, storage, temperature and radio, plus the model, the type of gyro chip and whether low power mode is on. See them in the goggles or on the install page.</p>
+      <p class="works"><strong>Works on:</strong> O4 (lite), O4 Pro</p>
+    </section>
+    <section>
+      <h3>Recording name <span class="tag">core</span></h3>
+      <p>Tells the goggles which file the air unit is recording right now, so you know where that flight is.</p>
+      <p class="works"><strong>Works on:</strong> O4 (lite), O4 Pro</p>
+    </section>
+    <section>
+      <h3>Camera gyro <span class="tag">optional</span></h3>
+      <p>The camera’s orientation 1000 times a second, about 5 ms from the motion chip to a mod in the goggles at full power. In low power mode it is slower and readings go missing.</p>
+      <p class="works"><strong>Works on:</strong> O4 (lite), O4 Pro</p>
+    </section>
+  </div>
+
+  <h2 class="group">In the goggles</h2>
+  <p class="lead">For the DJI Goggles 3 with <a href="https://github.com/tinkerglass-org/tinkerglass" target="_blank" rel="noopener">tinkerglass</a>. AU Comms needs a recent version of it: see its GitHub page.</p>
+
+  <section class="feature single">
+    <div>
+      <h3>AU Comms</h3>
+      <p>The goggles’ companion mod for free04. It facilitates and exposes the O4 communication with multiple settings.</p>
+      <p>Find it currently on <a href="https://dev.tinkerglass.org" target="_blank" rel="noopener">https://dev.Tinkerglass.org</a> under the untrusted mods.</p>
+      <ul>
+        <li><strong>Live card</strong>: all readings, or a small one that only shows the bandwidth in use.</li>
+        <li><strong>Mod Priority</strong>: every mod on both ends in your order, with a switch for each.</li>
+        <li><strong>Cam Gyro Diag</strong>: the camera’s orientation live, and how old it is when a mod gets it.</li>
+        <li><strong>For mod authors</strong>: messages and gyro data from two small header files.</li>
+      </ul>
+      <p><a href="https://github.com/ramiss/tinkerglass-mod-au-comms" target="_blank" rel="noopener">AU Comms on GitHub</a></p>
+    </div>
+    <div class="shots">
+      <figure><img src="images/mod-priority.png" width="1000" height="758" loading="lazy" alt="Mod Priority page: six mods in order, each with its data use and a switch, and a line where the bandwidth is used up"><figcaption>Mod Priority</figcaption></figure>
+      <figure><img src="images/cam-gyro-diag.png" width="1000" height="758" loading="lazy" alt="Cam Gyro Diag page: delay in milliseconds, messages per second, missing readings, orientation and turning speed"><figcaption>Cam Gyro Diag</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="next">
+    <h2>And much more to come!</h2>
+    <p>Want to write your own? Start with the <a href="https://github.com/ramiss/free04/blob/main/docs/au-communication.md" target="_blank" rel="noopener">guide for mod authors</a> and the <a href="https://github.com/ramiss/free04/blob/main/docs/data.md" target="_blank" rel="noopener">list of data on offer</a>.</p>
+  </section>
+
+  <p class="box warn"><strong>Alpha software.</strong> The air unit’s mods were tested on the bench, not in flight. A modified air unit can be bricked: read the warning on the <a href="./">install page</a> first. Pictures of the live card and the AU Comms pages show made-up values.</p>
+</main>
+
+<footer>
+  <p>Tinkairunit with the free04 Core Mod is free software under the GNU AGPL, version 3 or later, without any warranty. Web version <span id="web-version">unknown</span>. <a href="https://github.com/ramiss/free04" target="_blank" rel="noopener">Source code</a>.</p>
+  <p>Persistent root builds on the work of <a href="https://github.com/oxyp1e" target="_blank" rel="noopener">oxyp1e</a> and the <a href="https://github.com/oxyp1e/openO4" target="_blank" rel="noopener">openO4</a> project. Thank you!</p>
+  <p>Not affiliated with DJI. <span id="counted" hidden>This site counts visits with Google Analytics, without cookies: Google sees your IP address and the page view.</span></p>
+</footer>
+</body>
+</html>
